@@ -10,12 +10,19 @@
   font-family: "Avenir Next", Avenir, "Helvetica Neue", system-ui, sans-serif;
 }
 * { box-sizing: border-box; }
+html { scroll-padding-top: calc(var(--header-height, 0px) + .75rem); }
 body { margin: 0; background: radial-gradient(ellipse at 70% 34%, #092629, transparent 55%), var(--ink); color: var(--text); line-height: 1.5; }
 a { color: inherit; }
 a:focus-visible, summary:focus-visible { outline: 3px solid var(--teal); outline-offset: 5px; }
 .skip { position: fixed; top: .5rem; left: .5rem; z-index: 5; padding: .6rem 1rem; background: var(--ink); transform: translateY(-160%); }
 .skip:focus { transform: none; }
 .wrap { width: min(100% - 4rem, 75rem); margin-inline: auto; }
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  background: var(--ink);
+}
 .header, .footer { display: flex; justify-content: space-between; align-items: center; gap: 1.25rem; padding-block: 1rem; }
 .logo {
   display: block;

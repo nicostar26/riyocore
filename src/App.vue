@@ -1,14 +1,36 @@
 <script setup>
+import { onMounted, onUnmounted, ref } from 'vue'
 import logoUrl from './assets/riyocore-logo.png'
 import HeroWaves from './components/HeroWaves.vue'
 import { projects } from './projects.js'
+
+const siteHeader = ref(null)
+let headerObserver
+
+function updateHeaderOffset() {
+  const height = siteHeader.value.getBoundingClientRect().height
+  document.documentElement.style.setProperty('--header-height', `${height}px`)
+}
+
+onMounted(() => {
+  updateHeaderOffset()
+  headerObserver = new ResizeObserver(updateHeaderOffset)
+  headerObserver.observe(siteHeader.value)
+})
+
+onUnmounted(() => {
+  headerObserver?.disconnect()
+  document.documentElement.style.removeProperty('--header-height')
+})
 </script>
 
 <template>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="wrap header">
-    <a class="logo" href="#top" aria-label="Riyocore home"><img class="brand-logo" :src="logoUrl" width="2172" height="724" alt=""></a>
-    <nav aria-label="Main navigation"><a href="#top">Home</a><a href="#services">Services</a><a href="#work">Work</a><a href="#about">About</a><a class="outline" href="#contact">Let’s build</a></nav>
+  <header ref="siteHeader" class="site-header">
+    <div class="wrap header">
+      <a class="logo" href="#top" aria-label="Riyocore home"><img class="brand-logo" :src="logoUrl" width="2172" height="724" alt=""></a>
+      <nav aria-label="Main navigation"><a href="#top">Home</a><a href="#services">Services</a><a href="#work">Work</a><a href="#about">About</a><a class="outline" href="#contact">Let’s build</a></nav>
+    </div>
   </header>
   <main id="main">
     <section class="hero" aria-labelledby="hero-heading">
