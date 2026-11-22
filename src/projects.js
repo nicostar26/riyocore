@@ -1,12 +1,18 @@
-export const projects = [
+import havenDesktop from './assets/portfolio/haven-desktop.jpg'
+import havenMobile from './assets/portfolio/haven-mobile.jpg'
+
+export const websiteProjects = [
   {
-    id: 'real-estate',
-    artClass: 'art-real-estate',
-    label: 'Concept · Website',
-    title: 'Real estate website',
-    summary: 'A responsive showcase for contemporary homes.',
-    details: 'Large photography and a simple path to property details give visitors a feel for each home on desktop and mobile.',
+    id: 'haven',
+    label: 'Live demo · Website',
+    title: 'Haven & Timber',
+    summary: 'A luxury real estate demo for exploring distinctive homes and destinations.',
+    url: 'https://haven.riyocore.com/',
+    preview: { desktop: havenDesktop, mobile: havenMobile },
   },
+]
+
+export const projects = [
   {
     id: 'productivity',
     artClass: 'art-productivity',

@@ -1,38 +1,39 @@
 <script setup>
-import { onMounted, onUnmounted, ref } from 'vue'
-import logoUrl from './assets/riyocore-logo.png'
 import HeroWaves from './components/HeroWaves.vue'
-import { projects } from './projects.js'
+import PortfolioCard from './components/PortfolioCard.vue'
+import SiteFooter from './components/SiteFooter.vue'
+import SiteHeader from './components/SiteHeader.vue'
+import { projects, websiteProjects } from './projects.js'
 
-const siteHeader = ref(null)
-let headerObserver
-
-function updateHeaderOffset() {
-  const height = siteHeader.value.getBoundingClientRect().height
-  document.documentElement.style.setProperty('--header-height', `${height}px`)
-}
-
-onMounted(() => {
-  updateHeaderOffset()
-  headerObserver = new ResizeObserver(updateHeaderOffset)
-  headerObserver.observe(siteHeader.value)
+const props = defineProps({
+  websitesPage: Boolean,
 })
 
-onUnmounted(() => {
-  headerObserver?.disconnect()
-  document.documentElement.style.removeProperty('--header-height')
-})
+const homePrefix = props.websitesPage ? '../' : ''
+const websitesUrl = props.websitesPage ? './' : './websites/'
 </script>
 
 <template>
   <a class="skip" href="#main">Skip to content</a>
-  <header ref="siteHeader" class="site-header">
-    <div class="wrap header">
-      <a class="logo" href="#top" aria-label="Riyocore home"><img class="brand-logo" :src="logoUrl" width="2172" height="724" alt=""></a>
-      <nav aria-label="Main navigation"><a href="#top">Home</a><a href="#services">Services</a><a href="#work">Work</a><a href="#about">About</a><a class="outline" href="#contact">Let’s build</a></nav>
+  <SiteHeader :home-prefix="homePrefix" :websites-url="websitesUrl" :websites-page="websitesPage" />
+  <main v-if="websitesPage" id="main" class="wrap section websites-page">
+    <p class="eyebrow">Portfolio</p>
+    <h1>Websites</h1>
+    <p class="intro">Explore Riyocore’s website projects. Open a live site to look around and try it for yourself.</p>
+    <div class="grid portfolio">
+      <PortfolioCard
+        v-for="project in websiteProjects"
+        :key="project.id"
+        :title="project.title"
+        :label="project.label"
+        :summary="project.summary"
+        :preview="project.preview"
+        :live-url="project.url"
+        heading="h2"
+      />
     </div>
-  </header>
-  <main id="main">
+  </main>
+  <main v-else id="main">
     <section class="hero" aria-labelledby="hero-heading">
       <HeroWaves />
       <div class="wrap hero-inner">
@@ -40,7 +41,7 @@ onUnmounted(() => {
           <p class="eyebrow">Creative software studio</p>
           <h1 id="hero-heading">Bold ideas.<br><em>Beautiful</em> execution.</h1>
           <p class="intro">We design and develop websites, apps, and digital experiences that look incredible, work smoothly, and bring your ideas to life.</p>
-          <div class="actions"><a class="button" href="#work">See our work</a><a class="outline" href="#contact">Let’s talk</a></div>
+          <div class="actions"><a class="button" :href="homePrefix + '#work'">See our work</a><a class="outline" :href="homePrefix + '#contact'">Let’s talk</a></div>
         </div>
         <div class="hero-art" aria-hidden="true"></div>
       </div>
@@ -54,20 +55,24 @@ onUnmounted(() => {
       <div class="wrap">
         <p class="eyebrow">Featured work</p>
         <h2>A look at what we build.</h2>
-        <p class="section-intro">Three studio concepts exploring different ways to bring an idea to life.</p>
+        <p class="section-intro">Browse our website portfolio and explore two studio concepts.</p>
         <div class="grid portfolio">
-          <article v-for="project in projects" :key="project.id">
-            <div class="art" :class="project.artClass" aria-hidden="true"></div>
-            <div class="card-copy">
-              <p class="tag">{{ project.label }}</p>
-              <h3>{{ project.title }}</h3>
-              <p>{{ project.summary }}</p>
-              <details>
-                <summary>Explore this concept</summary>
-                <p>{{ project.details }}</p>
-              </details>
-            </div>
-          </article>
+          <PortfolioCard
+            title="Websites"
+            label="Website portfolio"
+            summary="Explore the collection and try the live sites."
+            art-class="art-real-estate"
+            :card-href="websitesUrl"
+          />
+          <PortfolioCard
+            v-for="project in projects"
+            :key="project.id"
+            :title="project.title"
+            :label="project.label"
+            :summary="project.summary"
+            :art-class="project.artClass"
+            :details="project.details"
+          />
         </div>
       </div>
     </section>
@@ -89,9 +94,5 @@ onUnmounted(() => {
       <a class="button" href="mailto:nicostar26@yahoo.com?subject=Riyocore%20project%20inquiry">Start a project</a>
     </section>
   </main>
-  <footer class="wrap footer">
-    <a class="logo" href="#top" aria-label="Riyocore home"><img class="brand-logo" :src="logoUrl" width="2172" height="724" alt=""></a>
-    <nav aria-label="Footer navigation"><a href="#services">Services</a><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
-    <a href="mailto:nicostar26@yahoo.com">nicostar26@yahoo.com</a>
-  </footer>
+  <SiteFooter :home-prefix="homePrefix" :websites-url="websitesUrl" :websites-page="websitesPage" />
 </template>
