@@ -90,7 +90,17 @@ summary, .portfolio-card-action { padding-block: .55rem .1rem; color: var(--teal
 .contact p { margin: .4rem 0 0; }
 .contact .button { flex: none; }
 .footer { flex-wrap: wrap; padding-block: 1.6rem; }
-.footer > a:last-child { color: var(--muted); overflow-wrap: anywhere; }
+.footer-socials { gap: .55rem; }
+.footer-socials a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+}
+.footer-socials a:hover { border-color: var(--teal); }
+.footer-socials svg { width: 1.35rem; height: 1.35rem; }
 
 /* These backgrounds frame artwork from the supplied mockup. All page copy and controls are HTML. */
 .hero-art, .art, .founder-art { background-image: url("mockup-art.png"); background-repeat: no-repeat; }
