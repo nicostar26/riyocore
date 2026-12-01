@@ -48,3 +48,7 @@ onUnmounted(() => observer?.disconnect())
 <template>
   <canvas id="waves" ref="waveCanvas" aria-hidden="true"></canvas>
 </template>
+
+<style scoped>
+#waves { position: absolute; z-index: -1; width: 100%; height: 32%; bottom: 0; inset-inline: 0; }
+</style>

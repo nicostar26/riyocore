@@ -46,7 +46,6 @@ nav a:hover, .footer a:hover, summary:hover { color: var(--teal); }
 .outline:hover { color: var(--teal); }
 .header .outline { color: var(--copper); border-color: var(--copper); border-radius: 2rem; min-height: 42px; }
 .hero { position: relative; isolation: isolate; overflow: hidden; }
-#waves { position: absolute; z-index: -1; width: 100%; height: 32%; bottom: 0; inset-inline: 0; }
 .hero-inner { display: grid; grid-template-columns: 1.05fr 1fr; align-items: center; min-height: 28rem; padding-block: 1.25rem 4rem; }
 .hero-copy { position: relative; z-index: 1; }
 .hero-art { width: 119%; margin-left: -13%; clip-path: polygon(21% 0,100% 0,100% 100%,0 100%,0 57%,21% 57%); mask-image: linear-gradient(to bottom, transparent, black 5%, black 90%, transparent); }
@@ -72,13 +71,9 @@ h3 { font-size: 1.16rem; letter-spacing: -.02em; }
 .section-intro { margin: .5rem 0 0; }
 .work, .services { border-top: 1px solid #2a4c4e85; }
 .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem; margin-top: 1.2rem; }
-.portfolio article { border: 1px solid var(--line); background: var(--panel); border-radius: .65rem; overflow: hidden; }
-.card-copy { padding: .85rem 1rem 1rem; }
-.card-copy p { margin: .28rem 0 0; }
-.card-copy .tag { margin: 0 0 .35rem; color: var(--copper); font: .875rem ui-monospace, monospace; }
 details, .portfolio-card-action { margin-top: .65rem; border-top: 1px solid var(--line); }
 summary, .portfolio-card-action { padding-block: .55rem .1rem; color: var(--teal); cursor: pointer; }
-.service-layout { display: grid; grid-template-columns: 1.35fr repeat(4, 1fr); gap: 1rem; }
+.service-layout { display: grid; grid-template-columns: 1.35fr repeat(3, 1fr); gap: 1rem; }
 .service-layout h2 { font-size: clamp(1.65rem, 2.9vw, 2.6rem); }
 .service-layout article { padding-left: 1rem; }
 .service-layout .icon { margin-bottom: .55rem; }
@@ -90,22 +85,11 @@ summary, .portfolio-card-action { padding-block: .55rem .1rem; color: var(--teal
 .contact p { margin: .4rem 0 0; }
 .contact .button { flex: none; }
 .footer { flex-wrap: wrap; padding-block: 1.6rem; }
-.footer-socials { gap: .55rem; }
-.footer-socials a {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border: 1px solid var(--line);
-  border-radius: .55rem;
-}
-.footer-socials a:hover { border-color: var(--teal); }
-.footer-socials svg { width: 1.35rem; height: 1.35rem; }
 
 /* These backgrounds frame artwork from the supplied mockup. All page copy and controls are HTML. */
 .hero-art, .art, .founder-art { background-image: url("mockup-art.png"); background-repeat: no-repeat; }
 @media (max-width: 920px) {
-  .service-layout { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .service-layout { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .service-layout > div:first-child { grid-column: 1 / -1; }
   .service-layout .desktop { display: none; }
 }
@@ -128,89 +112,9 @@ summary, .portfolio-card-action { padding-block: .55rem .1rem; color: var(--teal
 }
 
 .hero-art { aspect-ratio: 572 / 306; background-size: 179.02098% 501.96078%; background-position: 100.00000% 4.55285%; }
-.art-real-estate { aspect-ratio: 290 / 154; background-size: 353.10345% 997.40260%; background-position: 8.17439% 43.12590%; }
-.art-productivity { aspect-ratio: 286 / 154; background-size: 358.04196% 997.40260%; background-position: 50.67751% 43.12590%; }
-.art-restaurant { aspect-ratio: 282 / 154; background-size: 363.12057% 997.40260%; background-position: 92.31806% 43.12590%; }
 .founder-art { aspect-ratio: 442 / 260; background-size: 231.67421% 590.76923%; background-position: 4.98282% 76.88088%; }
 @media (max-width: 700px) {
   .hero-art { clip-path: polygon(21% 0,100% 0,100% 100%,0 100%,0 57%,21% 57%); }
 }
 
 nav a[aria-current="page"] { color: var(--teal); }
-.portfolio .website-card {
-  background: radial-gradient(ellipse at 90% 5%, #174044, transparent 75%), var(--panel);
-}
-.website-card .card-copy { padding: 1.4rem; }
-.website-card .button { margin-top: 1rem; }
-.work .portfolio article, .work .portfolio .portfolio-card-content, .work .portfolio .card-copy {
-  display: flex;
-  flex-direction: column;
-}
-.work .portfolio .portfolio-card-content, .work .portfolio .card-copy { flex: 1; }
-.portfolio-card-link { text-decoration: none; }
-.work .portfolio .art { flex: none; }
-.work .portfolio .card-copy > p:not(.tag) { margin-bottom: .65rem; }
-.work .portfolio details, .work .portfolio .portfolio-card-action { margin-top: auto; }
-.portfolio-card-action { display: block; }
-.portfolio-card-link:hover .portfolio-card-action { text-decoration: underline; }
-.portfolio-card-link:hover h3 { color: var(--teal); }
-.portfolio-card-link:focus-visible { outline-offset: -4px; }
-.websites-page .grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 24rem)); }
-.websites-page h2 { font-size: 1.5rem; }
-
-.website-preview {
-  position: relative;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  border-bottom: 1px solid var(--line);
-  background: radial-gradient(ellipse at 20% 100%, #246163, transparent 65%),
-    radial-gradient(ellipse at 100% 10%, #82502d, transparent 58%), #0a2427;
-}
-.website-preview img {
-  position: absolute;
-  display: block;
-  height: auto;
-  border: 2px solid #546667;
-  background: var(--ink);
-  box-shadow: 0 .5rem 1rem #0009;
-}
-.website-preview-desktop {
-  width: 82%;
-  top: 9%;
-  left: 5%;
-  border-radius: .45rem;
-}
-.website-preview-mobile {
-  width: 24%;
-  right: 5%;
-  bottom: 6%;
-  border-radius: .6rem;
-}
-.cinder-showcase {
-  container-type: inline-size;
-  background: radial-gradient(ellipse at 20% 100%, #246163, transparent 65%),
-    radial-gradient(ellipse at 100% 10%, #82502d, transparent 58%), #0a2427;
-}
-.cinder-desktop-frame, .cinder-phone-frame { position: absolute; overflow: hidden; border: 1.5px solid #9b7859; background: #100d0a; box-shadow: 0 .5rem 1rem #000b; }
-.cinder-desktop-frame { left: 4%; top: 8%; width: 82%; height: 84%; border-radius: 1.4cqw; }
-.cinder-browser-bar { height: 9%; display: flex; align-items: center; justify-content: center; position: relative; color: #bcb1a6; background: #211b16; font: 2cqw/1 ui-monospace, monospace; }
-.cinder-browser-bar > span:first-child { position: absolute; left: 2%; color: #d78547; letter-spacing: .2em; }
-.cinder-desktop-screen, .cinder-phone-screen { height: 100%; color: #fff4e7; background-image: linear-gradient(90deg, #0a0705ed 0%, #0a0705b3 48%, #0a070532 100%), url('https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1100&q=85'); background-size: cover; background-position: center; }
-.cinder-desktop-screen { height: 91%; }
-.cinder-desktop-nav { height: 17%; padding: 0 5%; display: flex; align-items: center; justify-content: space-between; background: #0d0906c9; font-size: 1.55cqw; letter-spacing: .06em; }
-.cinder-desktop-nav strong, .cinder-phone-nav strong { color: #fff4e7; font-family: Georgia, serif; letter-spacing: .24em; }
-.cinder-desktop-nav span { color: #e7d8c8; font-size: 1cqw; }
-.cinder-desktop-copy { padding: 8% 0 0 7%; }
-.cinder-desktop-copy small, .cinder-phone-copy small { color: #dda06a; font-size: 1cqw; letter-spacing: .15em; }
-.cinder-desktop-copy h4, .cinder-phone-copy h4 { margin: .4em 0 .65em; color: #fff4e7; font: 500 3.4cqw/.98 Georgia, serif; }
-.cinder-desktop-copy em, .cinder-phone-copy em { color: #df8b40; font-style: italic; }
-.cinder-preview-button { display: inline-block; padding: .65em 1.1em; color: #fff; border: 1px solid #c56a24; font-size: 1cqw; letter-spacing: .1em; }
-.cinder-phone-frame { right: 4.5%; bottom: 5%; width: 23%; height: 81%; padding: 1.4%; border-radius: 5cqw; }
-.cinder-phone-screen { position: relative; border-radius: 4cqw; overflow: hidden; }
-.cinder-phone-screen::before { content: ''; position: absolute; z-index: 1; top: 0; left: 34%; width: 32%; height: 3.5%; border-radius: 0 0 2cqw 2cqw; background: #100d0a; }
-.cinder-phone-nav { height: 17%; padding: 8% 8% 0; display: flex; justify-content: space-between; color: #f3e9df; background: #0d0906b9; font-size: 2.5cqw; }
-.cinder-phone-nav strong { font-size: 2.4cqw; }
-.cinder-phone-copy { padding: 21% 6% 0; }
-.cinder-phone-copy small { font-size: 1.45cqw; }
-.cinder-phone-copy h4 { font-size: 3.25cqw; line-height: 1; }
-.cinder-phone-copy .cinder-preview-button { font-size: 1.45cqw; padding: .55em .7em; }

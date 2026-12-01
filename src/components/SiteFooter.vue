@@ -2,16 +2,14 @@
 import logoUrl from '../assets/riyocore-logo.png'
 
 defineProps({
-  homePrefix: { type: String, required: true },
-  websitesUrl: { type: String, required: true },
-  websitesPage: Boolean,
+  activePortfolio: { type: String, default: 'home' },
 })
 </script>
 
 <template>
   <footer class="wrap footer">
-    <a class="logo" :href="homePrefix + '#top'" aria-label="Riyocore home"><img class="brand-logo" :src="logoUrl" width="2172" height="724" alt=""></a>
-    <nav aria-label="Footer navigation"><a :href="homePrefix + '#services'">Services</a><a :href="websitesUrl" :aria-current="websitesPage ? 'page' : undefined">Websites</a><a :href="homePrefix + '#about'">About</a><a :href="homePrefix + '#contact'">Contact</a></nav>
+    <a class="logo" href="/#top" aria-label="Riyocore home"><img class="brand-logo" :src="logoUrl" width="2172" height="724" alt=""></a>
+    <nav aria-label="Footer navigation"><a href="/#services">Services</a><a href="/websites/" :aria-current="activePortfolio === 'websites' ? 'page' : undefined">Websites</a><a href="/apps/" :aria-current="activePortfolio === 'apps' ? 'page' : undefined">Apps</a><a href="/branding/" :aria-current="activePortfolio === 'branding' ? 'page' : undefined">Branding</a><a href="/#about">About</a><a href="/#contact">Contact</a></nav>
     <nav class="footer-socials" aria-label="Social media and email">
       <a href="https://www.facebook.com/riyocore1" aria-label="Riyocore on Facebook (opens in a new tab)"
         target="_blank" rel="noopener noreferrer">
@@ -43,3 +41,10 @@ defineProps({
     </nav>
   </footer>
 </template>
+
+<style scoped>
+.footer-socials { gap: .55rem; }
+.footer-socials a { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: .55rem; }
+.footer-socials a:hover { border-color: var(--teal); }
+.footer-socials svg { width: 1.35rem; height: 1.35rem; }
+</style>

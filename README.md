@@ -1,10 +1,10 @@
 # Riyocore
 
-Riyocore is a responsive creative software studio site built with Vue 3 and Vite. The three featured projects are clearly labeled concepts.
+Riyocore is a responsive creative software studio site built with Vue 3 and Vite. It includes dedicated Websites, Apps, and Branding portfolio pages.
 
 ## Run locally
 
-Use Node.js 22.12 or newer.
+Use Node.js 20.19 or newer, or Node.js 22.12 or newer.
 
 ```sh
 npm ci
@@ -15,10 +15,12 @@ Open the URL printed by Vite. To make and check a production build, run `npm run
 
 ## Edit the site
 
-- `src/App.vue` contains the page sections, navigation, and contact links.
-- `src/projects.js` contains the featured portfolio entries.
-- `src/assets/` contains the stylesheet, Riyocore logo, and mockup artwork.
-- `src/components/HeroWaves.vue` draws the decorative hero waves.
+- `src/main.js` creates and mounts the Vue app.
+- `src/App.vue` selects the homepage or portfolio page based on the current path.
+- `src/pages/HomePage.vue` contains the homepage sections and featured portfolio cards.
+- `src/pages/PortfolioPage.vue` renders the Websites, Apps, and Branding pages from a shared component.
+- `src/components/` contains reusable page elements and cards.
+- `src/assets/` contains shared design styles, the Riyocore logo, and artwork.
 
 The contact buttons use an email link and open the visitor’s email app.
 
@@ -34,4 +36,4 @@ git remote add origin <your-repository-url>
 git push -u origin main
 ```
 
-Commit the source and the included `package-lock.json`. The ignore file keeps dependencies and generated build files out of Git. Vite uses relative asset paths so the production build can be served from a repository subdirectory, including on GitHub Pages.
+Commit the source and the included `package-lock.json`. The ignore file keeps dependencies and generated build files out of Git. The site is configured for hosting at a domain root, with `/websites/`, `/apps/`, and `/branding/` handled by the single page app.
