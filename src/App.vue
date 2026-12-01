@@ -28,6 +28,7 @@ const websitesUrl = props.websitesPage ? './' : './websites/'
         :label="project.label"
         :summary="project.summary"
         :preview="project.preview"
+        :art-class="project.artClass"
         :live-url="project.url"
         heading="h2"
       />

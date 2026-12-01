@@ -186,7 +186,11 @@ nav a[aria-current="page"] { color: var(--teal); }
   bottom: 6%;
   border-radius: .6rem;
 }
-.cinder-showcase { container-type: inline-size; background: #120d08; }
+.cinder-showcase {
+  container-type: inline-size;
+  background: radial-gradient(ellipse at 20% 100%, #246163, transparent 65%),
+    radial-gradient(ellipse at 100% 10%, #82502d, transparent 58%), #0a2427;
+}
 .cinder-desktop-frame, .cinder-phone-frame { position: absolute; overflow: hidden; border: 1.5px solid #9b7859; background: #100d0a; box-shadow: 0 .5rem 1rem #000b; }
 .cinder-desktop-frame { left: 4%; top: 8%; width: 82%; height: 84%; border-radius: 1.4cqw; }
 .cinder-browser-bar { height: 9%; display: flex; align-items: center; justify-content: center; position: relative; color: #bcb1a6; background: #211b16; font: 2cqw/1 ui-monospace, monospace; }
