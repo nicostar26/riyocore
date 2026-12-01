@@ -355,5 +355,5 @@ const featuredWork = [
 .service-includes ul { display: grid; gap: .8rem; margin: 1rem 0 0; padding: 0; list-style: none; }
 .service-includes li { position: relative; padding-left: 1.35rem; color: var(--muted); }
 .service-includes li::before { content: '↗'; position: absolute; left: 0; color: var(--teal); }
-@media (max-width: 700px) { .service-detail-layout { grid-template-columns: 1fr; gap: 1.4rem; } .service-detail-reverse .service-copy, .service-detail-reverse .service-includes { order: initial; } }
+@media (max-width: 700px) { .service-detail-layout, .service-detail-reverse .service-detail-layout { grid-template-columns: 1fr; gap: 1.4rem; } .service-detail-reverse .service-copy, .service-detail-reverse .service-includes { order: initial; } }
 </style>

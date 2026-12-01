@@ -27,28 +27,6 @@ const websiteProjects = [
   },
 ]
 
-const applicationProjects = [
-  {
-    id: 'applications',
-    artClass: 'art-productivity',
-    label: 'Concept · Desktop and mobile apps',
-    title: 'Desktop and mobile applications',
-    summary: 'Thoughtful applications designed to feel useful and intuitive across screens.',
-    details: 'Explore a productivity app concept with a desktop dashboard that puts progress in view and a mobile task list that keeps the next step within reach.',
-  },
-]
-
-const brandingProjects = [
-  {
-    id: 'branding',
-    artClass: 'art-branding',
-    label: 'Branding · Visual identity',
-    title: 'Brand identity',
-    summary: 'Logos, colors, typography, and a distinctive vibe—all brought together into one cohesive brand.',
-    details: 'From the first logo sketch to the final color palette and visual direction, each detail works together to make a brand feel unmistakably yours.',
-  },
-]
-
 const portfolios = {
   websites: {
     title: 'Websites',
@@ -58,15 +36,13 @@ const portfolios = {
   },
   apps: {
     title: 'Desktop and mobile applications',
-    description: 'Explore desktop and mobile application concepts by Riyocore.',
-    intro: 'Explore application concepts designed to make everyday tasks feel clearer and easier across devices.',
-    projects: applicationProjects,
+    description: 'Riyocore’s desktop and mobile application portfolio is coming soon.',
+    comingSoon: true,
   },
   branding: {
     title: 'Brand identity',
-    description: 'Explore Riyocore brand identity work, including logos, color palettes, and visual direction.',
-    intro: 'Explore visual identity work, from logos and color palettes to typography and the overall feel of a brand.',
-    projects: brandingProjects,
+    description: 'Riyocore’s brand identity portfolio is coming soon.',
+    comingSoon: true,
   },
 }
 
@@ -82,8 +58,19 @@ onMounted(() => {
   <main id="main" class="wrap section portfolio-page">
     <p class="eyebrow">Portfolio</p>
     <h1>{{ portfolio.title }}</h1>
-    <p class="intro">{{ portfolio.intro }}</p>
-    <div class="grid portfolio">
+    <template v-if="portfolio.comingSoon">
+      <section class="coming-soon" aria-labelledby="coming-soon-title">
+        <div class="coming-soon-content">
+          <span class="coming-soon-mark" aria-hidden="true">✦</span>
+          <p class="eyebrow">A new collection is on its way</p>
+          <h2 id="coming-soon-title">Coming soon</h2>
+          <p>I’m putting this portfolio together now. Check back soon to see what we create.</p>
+        </div>
+      </section>
+    </template>
+    <template v-else>
+      <p class="intro">{{ portfolio.intro }}</p>
+      <div class="grid portfolio">
       <PortfolioCard
         v-for="project in portfolio.projects"
         :key="project.id"
@@ -96,7 +83,8 @@ onMounted(() => {
         :details="project.details"
         heading="h2"
       />
-    </div>
+      </div>
+    </template>
   </main>
 </template>
 
@@ -105,4 +93,11 @@ onMounted(() => {
 .portfolio-page h2 { font-size: 1.5rem; }
 .portfolio-page > h1 { text-wrap: balance; }
 .portfolio-page > .intro { max-width: 45rem; }
+.coming-soon { display: grid; min-height: 22rem; place-items: center; margin-top: 1.5rem; padding: 2rem; overflow: hidden; border: 1px solid var(--line); border-radius: .85rem; background: radial-gradient(ellipse at 50% 0, #174044b8, transparent 68%), linear-gradient(145deg, #0c292c, #071b1e); }
+.coming-soon-content { max-width: 35rem; text-align: center; }
+.coming-soon-mark { display: grid; width: 3.25rem; height: 3.25rem; margin: 0 auto 1.2rem; place-items: center; border: 1px solid var(--copper); border-radius: 50%; color: var(--copper); font-size: 1.5rem; }
+.coming-soon-content .eyebrow { justify-content: center; }
+.coming-soon-content .eyebrow::after { display: none; }
+.coming-soon-content h2 { margin: 0; font-size: clamp(2rem, 4vw, 3rem); }
+.coming-soon-content > p:last-child { max-width: 30rem; margin: .75rem auto 0; color: var(--muted); }
 </style>
