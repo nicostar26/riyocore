@@ -9,7 +9,7 @@ defineProps({
 <template>
   <footer class="wrap footer">
     <a class="logo" href="/#top" aria-label="Riyocore home"><img class="brand-logo" :src="logoUrl" width="2172" height="724" alt=""></a>
-    <nav aria-label="Footer navigation"><a href="/#services">Services</a><a href="/websites/" :aria-current="activePortfolio === 'websites' ? 'page' : undefined">Websites</a><a href="/apps/" :aria-current="activePortfolio === 'apps' ? 'page' : undefined">Apps</a><a href="/branding/" :aria-current="activePortfolio === 'branding' ? 'page' : undefined">Branding</a><a href="/#about">About</a><a href="/#contact">Contact</a></nav>
+    <nav aria-label="Footer navigation"><a href="/#services">Services</a><a href="/websites/" :aria-current="activePortfolio === 'websites' ? 'page' : undefined">Websites</a><a href="/apps/" :aria-current="activePortfolio === 'apps' ? 'page' : undefined">Apps</a><a href="/branding/" :aria-current="activePortfolio === 'branding' ? 'page' : undefined">Branding</a><a href="/about/" :aria-current="activePortfolio === 'about' ? 'page' : undefined">About</a><a href="/#contact">Contact</a></nav>
     <nav class="footer-socials" aria-label="Social media and email">
       <a href="https://www.facebook.com/riyocore1" aria-label="Riyocore on Facebook (opens in a new tab)"
         target="_blank" rel="noopener noreferrer">

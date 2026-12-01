@@ -34,14 +34,14 @@ onUnmounted(() => {
         <a href="/#top">Home</a>
         <a href="/#services">Services</a>
         <details class="nav-dropdown">
-          <summary :class="{ 'portfolio-current': activePortfolio !== 'home' }">Portfolios <span class="dropdown-caret" aria-hidden="true">⌄</span></summary>
+          <summary :class="{ 'portfolio-current': ['websites', 'apps', 'branding'].includes(activePortfolio) }">Portfolios <span class="dropdown-caret" aria-hidden="true">⌄</span></summary>
           <div class="portfolio-menu">
             <a href="/websites/" :aria-current="activePortfolio === 'websites' ? 'page' : undefined">Websites</a>
             <a href="/apps/" :aria-current="activePortfolio === 'apps' ? 'page' : undefined">Apps</a>
             <a href="/branding/" :aria-current="activePortfolio === 'branding' ? 'page' : undefined">Brand identity</a>
           </div>
         </details>
-        <a href="/#about">About</a>
+        <a href="/about/" :aria-current="activePortfolio === 'about' ? 'page' : undefined">About</a>
         <a class="outline" href="/#contact">Let’s build</a>
       </nav>
     </div>

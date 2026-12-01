@@ -16,9 +16,10 @@ Open the URL printed by Vite. To make and check a production build, run `npm run
 ## Edit the site
 
 - `src/main.js` creates and mounts the Vue app.
-- `src/App.vue` selects the homepage or portfolio page based on the current path.
+- `src/App.vue` selects the homepage, About page, or portfolio page based on the current path.
 - `src/pages/HomePage.vue` contains the homepage sections and featured portfolio cards.
 - `src/pages/PortfolioPage.vue` renders the Websites, Apps, and Branding pages from a shared component.
+- `src/pages/AboutPage.vue` contains Nicole’s full About page.
 - `src/components/` contains reusable page elements and cards.
 - `src/assets/` contains shared design styles, the Riyocore logo, and artwork.
 
