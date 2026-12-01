@@ -3,6 +3,14 @@ import havenMobile from './assets/portfolio/haven-mobile.jpg'
 
 export const websiteProjects = [
   {
+    id: 'cinder',
+    label: 'Live demo · Restaurant website',
+    title: 'Cinder',
+    summary: 'An upscale wood-fired kitchen and bar with seasonal menus, private dining, and a warm ember-lit atmosphere.',
+    url: 'https://cinder.riyocore.com/',
+    artClass: 'art-cinder',
+  },
+  {
     id: 'haven',
     label: 'Live demo · Website',
     title: 'Haven & Timber',

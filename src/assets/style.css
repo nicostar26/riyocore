@@ -131,6 +131,12 @@ summary, .portfolio-card-action { padding-block: .55rem .1rem; color: var(--teal
 .art-real-estate { aspect-ratio: 290 / 154; background-size: 353.10345% 997.40260%; background-position: 8.17439% 43.12590%; }
 .art-productivity { aspect-ratio: 286 / 154; background-size: 358.04196% 997.40260%; background-position: 50.67751% 43.12590%; }
 .art-restaurant { aspect-ratio: 282 / 154; background-size: 363.12057% 997.40260%; background-position: 92.31806% 43.12590%; }
+.art-cinder {
+  aspect-ratio: 282 / 154;
+  background-image: linear-gradient(90deg, #100d0a91, #100d0a12 78%), url('https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1100&q=85');
+  background-position: center, 62% 56%;
+  background-size: cover;
+}
 .founder-art { aspect-ratio: 442 / 260; background-size: 231.67421% 590.76923%; background-position: 4.98282% 76.88088%; }
 @media (max-width: 700px) {
   .hero-art { clip-path: polygon(21% 0,100% 0,100% 100%,0 100%,0 57%,21% 57%); }
