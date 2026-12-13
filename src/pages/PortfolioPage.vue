@@ -3,6 +3,8 @@ import { computed, onMounted } from 'vue'
 import PortfolioCard from '../components/PortfolioCard.vue'
 import havenDesktop from '../assets/portfolio/haven-desktop.jpg'
 import havenMobile from '../assets/portfolio/haven-mobile.jpg'
+import hartwellDesktop from '../assets/portfolio/hartwell-desktop.jpg'
+import hartwellMobile from '../assets/portfolio/hartwell-mobile.jpg'
 
 const props = defineProps({
   type: { type: String, required: true },
@@ -24,6 +26,14 @@ const websiteProjects = [
     summary: 'A luxury real estate demo for exploring distinctive homes and destinations.',
     url: 'https://haven.riyocore.com/',
     preview: { desktop: havenDesktop, mobile: havenMobile },
+  },
+  {
+    id: 'hartwell',
+    label: 'Live demo · Website',
+    title: 'Hartwell Remodeling',
+    summary: 'Homeowners can browse renovation projects, explore remodeling services, and request an estimate.',
+    url: 'https://hartwell.riyocore.com/',
+    preview: { desktop: hartwellDesktop, mobile: hartwellMobile },
   },
 ]
 
