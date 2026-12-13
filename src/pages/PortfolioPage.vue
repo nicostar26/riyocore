@@ -5,6 +5,8 @@ import havenDesktop from '../assets/portfolio/haven-desktop.jpg'
 import havenMobile from '../assets/portfolio/haven-mobile.jpg'
 import hartwellDesktop from '../assets/portfolio/hartwell-desktop.jpg'
 import hartwellMobile from '../assets/portfolio/hartwell-mobile.jpg'
+import sundayTheoryDesktop from '../assets/portfolio/sunday-theory-desktop.jpg'
+import sundayTheoryMobile from '../assets/portfolio/sunday-theory-mobile.jpg'
 
 const props = defineProps({
   type: { type: String, required: true },
@@ -34,6 +36,14 @@ const websiteProjects = [
     summary: 'Homeowners can browse renovation projects, explore remodeling services, and request an estimate.',
     url: 'https://hartwell.riyocore.com/',
     preview: { desktop: hartwellDesktop, mobile: hartwellMobile },
+  },
+  {
+    id: 'sunday-theory',
+    label: 'Live demo · Website',
+    title: 'Sunday Theory',
+    summary: 'A lifestyle boutique where shoppers can explore seasonal collections of apparel, accessories, and home goods.',
+    url: 'https://sunday-theory.riyocore.com/',
+    preview: { desktop: sundayTheoryDesktop, mobile: sundayTheoryMobile },
   },
 ]
 
