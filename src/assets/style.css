@@ -49,7 +49,16 @@ nav a:hover, .footer a:hover, summary:hover { color: var(--teal); }
 .hero { position: relative; isolation: isolate; overflow: hidden; }
 .hero-inner { display: grid; grid-template-columns: 1.05fr 1fr; align-items: center; min-height: 28rem; padding-block: 1.25rem 4rem; }
 .hero-copy { position: relative; z-index: 1; }
-.hero-art { width: 119%; margin-left: -13%; clip-path: polygon(21% 0,100% 0,100% 100%,0 100%,0 57%,21% 57%); mask-image: linear-gradient(to bottom, transparent, black 5%, black 90%, transparent); }
+.hero-art {
+  width: 119%;
+  margin-left: -13%;
+  /* Fade out the lettering embedded in the sprite while keeping the laptop base. */
+  mask-image:
+    radial-gradient(ellipse 17% 22% at 0 36%, transparent 100%, black 148%),
+    linear-gradient(to right, transparent, black 14%, black 94%, transparent),
+    linear-gradient(to bottom, transparent, black 2.5%, black 90%, transparent);
+  mask-composite: intersect;
+}
 .eyebrow { display: flex; align-items: center; gap: .9rem; color: var(--teal); font: 700 .825rem/1.5 ui-monospace, monospace; text-transform: uppercase; letter-spacing: .23em; margin: 0 0 .65rem; }
 .eyebrow::after { content: ""; height: 1px; width: 4.25rem; background: linear-gradient(90deg, var(--teal), transparent); }
 h1,h2,h3 { margin: 0; line-height: 1.12; letter-spacing: -.035em; }
@@ -89,7 +98,7 @@ summary, .portfolio-card-action { padding-block: .55rem .1rem; color: var(--teal
   .header { align-items: flex-start; flex-direction: column; gap: .7rem; }
   .header nav { width: 100%; justify-content: space-between; column-gap: .75rem; }
   .hero-inner { grid-template-columns: 1fr; gap: .25rem; padding-block: 1.65rem 1rem; }
-  .hero-art { width: 100%; margin: 0; clip-path: none; mask-image: radial-gradient(ellipse at center, black 53%, transparent 78%); }
+  .hero-art { width: 100%; margin: 0; }
   .capabilities { grid-template-columns: 1fr; }
   .capabilities > div, .capabilities > div:first-child { padding: .7rem 0; }
   .capabilities > div + div { border-left: none; border-top: 1px solid var(--line); }
@@ -102,8 +111,4 @@ summary, .portfolio-card-action { padding-block: .55rem .1rem; color: var(--teal
 }
 
 .hero-art { aspect-ratio: 572 / 306; background-size: 179.02098% 501.96078%; background-position: 100.00000% 4.55285%; }
-@media (max-width: 700px) {
-  .hero-art { clip-path: polygon(21% 0,100% 0,100% 100%,0 100%,0 57%,21% 57%); }
-}
-
 nav a[aria-current="page"] { color: var(--teal); }
