@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref } from 'vue'
+import { computed, onMounted, onUnmounted, ref } from 'vue'
 import FounderPortrait from '../components/FounderPortrait.vue'
 import HeroWaves from '../components/HeroWaves.vue'
 import PortfolioCard from '../components/PortfolioCard.vue'
@@ -121,10 +121,28 @@ const featuredWork = [
     linkText: 'View branding portfolio',
   },
 ]
+
+const home = ref(null)
+let reveals
+
+onMounted(() => {
+  if (!window.IntersectionObserver) return
+  reveals = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue
+      entry.target.classList.add('revealed')
+      reveals.unobserve(entry.target)
+    }
+  })
+  home.value.querySelectorAll('.portfolio-card, .service-copy, .service-includes, .about')
+    .forEach(element => reveals.observe(element))
+})
+
+onUnmounted(() => reveals?.disconnect())
 </script>
 
 <template>
-  <main id="main">
+  <main ref="home" id="main">
     <section class="hero" aria-labelledby="hero-heading">
       <HeroWaves />
       <div class="wrap hero-inner">
@@ -134,7 +152,35 @@ const featuredWork = [
           <p class="intro">We create websites, apps, and brand identities that look great, feel intuitive, and bring your ideas to life.</p>
           <div class="actions"><a class="button" href="#work">See our work</a><a class="outline" href="#contact">Let’s talk</a></div>
         </div>
-        <div class="hero-art" aria-hidden="true"></div>
+        <div class="hero-art" aria-hidden="true">
+          <svg class="hero-halo" viewBox="0 0 572 306" focusable="false">
+            <defs>
+              <radialGradient id="halo-shade">
+                <stop offset="34%" stop-color="#092124" />
+                <stop offset="100%" stop-color="#092124" stop-opacity="0" />
+              </radialGradient>
+              <radialGradient id="halo-glow">
+                <stop stop-color="#ff792e" />
+                <stop offset="35%" stop-color="#ff7026" stop-opacity=".34" />
+                <stop offset="100%" stop-color="#ff7026" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="halo-rim">
+                <stop stop-color="#ff812e" stop-opacity="0" />
+                <stop offset="30%" stop-color="#ff913e" />
+                <stop offset="50%" stop-color="#fff9d9" />
+                <stop offset="70%" stop-color="#ff913e" />
+                <stop offset="100%" stop-color="#ff812e" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+            <!-- Dim the fixed highlight in the artwork beneath the moving rim. -->
+            <ellipse cx="311" cy="19" rx="82" ry="36" transform="rotate(-18 311 19)" fill="url(#halo-shade)" />
+            <path d="M236 62 A168.5 168.5 0 0 1 452 37.15" fill="none" stroke="#ef995c" stroke-opacity=".55" />
+            <g class="halo-light">
+              <ellipse cx="358" cy="10" rx="72" ry="25" fill="url(#halo-glow)" />
+              <path d="M298 19.55 A168.5 168.5 0 0 1 418 19.55" fill="none" stroke="url(#halo-rim)" stroke-width="2" />
+            </g>
+          </svg>
+        </div>
       </div>
     </section>
     <section class="wrap capabilities" aria-label="What we build">
@@ -290,6 +336,37 @@ const featuredWork = [
 </template>
 
 <style scoped>
+.hero-halo { display: block; width: 100%; }
+.halo-light { transform-origin: 358px 177px; animation: trace-halo 8s ease-in-out infinite alternate; }
+@keyframes trace-halo {
+  from { transform: rotate(-29deg); }
+  to { transform: rotate(26deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-halo { display: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .revealed { animation: reveal 650ms ease-out backwards; }
+  .revealed:focus-within { animation: none; }
+  .portfolio-card { --offset-y: 16px; }
+
+  @keyframes reveal {
+    from { opacity: 0; translate: var(--offset-x, 0) var(--offset-y, 0); }
+  }
+}
+
+@media (min-width: 701px) {
+  .portfolio-card:nth-child(2) { animation-delay: 100ms; }
+  .portfolio-card:nth-child(3) { animation-delay: 200ms; }
+  .service-copy, .service-detail-reverse .service-includes { --offset-x: -24px; }
+  .service-includes, .service-detail-reverse .service-copy { --offset-x: 24px; }
+}
+
+@media (max-width: 700px) {
+  .service-copy, .service-includes { --offset-y: 12px; }
+}
+
 .hero-copy .intro { text-wrap: pretty; }
 .about .founder-portrait-home { max-width: 24rem; justify-self: center; }
 .technology-stacks { border-top: 1px solid #2a4c4e85; }
